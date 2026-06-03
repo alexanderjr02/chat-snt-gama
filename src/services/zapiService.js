@@ -1,15 +1,15 @@
 const axios = require('axios');
 
-const ZAPI_BASE_URL = process.env.ZAPI_BASE_URL;
+const ZAPI_BASE_URL = process.env.ZAPI_BASE_URL || 'https://api.z-api.io/instances';
 const ZAPI_INSTANCE_ID = process.env.ZAPI_INSTANCE_ID;
 const ZAPI_TOKEN = process.env.ZAPI_TOKEN;
-const ZAPI_CLIENT_TOKEN = process.env.ZAPI_CLIENT_TOKEN || ZAPI_TOKEN;
+const ZAPI_CLIENT_TOKEN = process.env.ZAPI_CLIENT_TOKEN;
 
 const zapiClient = axios.create({
   baseURL: `${ZAPI_BASE_URL}/${ZAPI_INSTANCE_ID}/token/${ZAPI_TOKEN}`,
   headers: {
     'Content-Type': 'application/json',
-    'Client-Token': ZAPI_CLIENT_TOKEN
+    ...(ZAPI_CLIENT_TOKEN ? { 'Client-Token': ZAPI_CLIENT_TOKEN } : {})
   }
 });
 
